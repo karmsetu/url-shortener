@@ -22,3 +22,16 @@ export async function authenticationMiddleware(
     req.user = payload;
     next();
 }
+
+export async function ensureAuthenticated(
+    req: Request,
+    res: Response,
+    next: NextFunction
+) {
+    if (!req.user || !req.user.id)
+        return res.status(401).json({
+            error: `you must be logged in to access this resource`,
+        });
+
+    next();
+}
