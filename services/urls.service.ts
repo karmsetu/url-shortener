@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import db from '../db';
 import { urlsTable } from '../model';
 
@@ -31,4 +31,10 @@ export async function getAllURLS(userID: string) {
         .from(urlsTable)
         .where(eq(urlsTable.userId, userID));
     return codes;
+}
+
+export async function deleteByID(urlId: string, userId: string) {
+    await db
+        .delete(urlsTable)
+        .where(and(eq(urlsTable.id, urlId), eq(urlsTable.userId, userId)));
 }

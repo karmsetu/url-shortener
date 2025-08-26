@@ -4,7 +4,12 @@ import db from '../db';
 import { urlsTable } from '../model';
 import { nanoid } from 'nanoid';
 import { ensureAuthenticated } from '../middlewares/auth.middleware';
-import { createUrl, getAllURLS, getUrl } from '../services/urls.service';
+import {
+    createUrl,
+    deleteByID,
+    getAllURLS,
+    getUrl,
+} from '../services/urls.service';
 
 const router = express.Router();
 
@@ -34,6 +39,11 @@ router.post('/shorten', ensureAuthenticated, async (req, res) => {
 router.get('/codes', ensureAuthenticated, async (req, res) => {
     const codes = await getAllURLS(req.user?.id!);
     return res.json({ codes });
+});
+
+router.delete('/:id', ensureAuthenticated, async (req, res) => {
+    await deleteByID(req.params['id'], req.user?.id!);
+    return res.status(200).json({ deleted: true });
 });
 
 router.get('/:shortCode', async (req, res) => {
