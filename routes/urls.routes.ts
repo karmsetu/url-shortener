@@ -4,7 +4,7 @@ import db from '../db';
 import { urlsTable } from '../model';
 import { nanoid } from 'nanoid';
 import { ensureAuthenticated } from '../middlewares/auth.middleware';
-import { createUrl, getUrl } from '../services/urls.service';
+import { createUrl, getAllURLS, getUrl } from '../services/urls.service';
 
 const router = express.Router();
 
@@ -29,6 +29,11 @@ router.post('/shorten', ensureAuthenticated, async (req, res) => {
         console.error(error);
         res.status(500).json({ error: 'Server Error' });
     }
+});
+
+router.get('/codes', ensureAuthenticated, async (req, res) => {
+    const codes = await getAllURLS(req.user?.id!);
+    return res.json({ codes });
 });
 
 router.get('/:shortCode', async (req, res) => {

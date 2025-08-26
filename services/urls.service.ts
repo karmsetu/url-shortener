@@ -24,3 +24,11 @@ export async function getUrl(code: string) {
         .where(eq(urlsTable.shortCode, code));
     return result;
 }
+
+export async function getAllURLS(userID: string) {
+    const codes = await db
+        .select()
+        .from(urlsTable)
+        .where(eq(urlsTable.userId, userID));
+    return codes;
+}
