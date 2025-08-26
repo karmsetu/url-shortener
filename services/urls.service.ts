@@ -1,3 +1,4 @@
+import { eq } from 'drizzle-orm';
 import db from '../db';
 import { urlsTable } from '../model';
 
@@ -13,5 +14,13 @@ export async function createUrl(
         targetURL: urlsTable.targetURL,
     });
 
+    return result;
+}
+
+export async function getUrl(code: string) {
+    const [result] = await db
+        .select({ targetURL: urlsTable.targetURL })
+        .from(urlsTable)
+        .where(eq(urlsTable.shortCode, code));
     return result;
 }

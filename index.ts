@@ -8,8 +8,8 @@ const app = express();
 app.use(express.json());
 app.use(authenticationMiddleware);
 
-app.use(urlsRouter);
 app.use('/users', userRouter);
+app.use(urlsRouter);
 
 app.get('/', (req, res) => {
     res.send('hello');
