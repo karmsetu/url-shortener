@@ -11,3 +11,12 @@ export async function createToken(payload: TokenPayload) {
 
     return jwt.sign(validationResult.data, JWT_SECRET);
 }
+
+export function validateToken(token: string): TokenPayload | null {
+    try {
+        const payload = jwt.verify(token, JWT_SECRET);
+        return payload as TokenPayload;
+    } catch (error) {
+        return null;
+    }
+}
