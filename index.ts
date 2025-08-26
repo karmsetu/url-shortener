@@ -1,13 +1,15 @@
 import express from 'express';
 import userRouter from './routes/user.routes';
+import urlsRouter from './routes/urls.routes';
 import { authenticationMiddleware } from './middlewares/auth.middleware';
 const PORT = process.env.PORT ?? 8000;
 
 const app = express();
 app.use(express.json());
-
-app.use('/users', userRouter);
 app.use(authenticationMiddleware);
+
+app.use(urlsRouter);
+app.use('/users', userRouter);
 
 app.get('/', (req, res) => {
     res.send('hello');

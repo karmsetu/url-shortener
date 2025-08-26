@@ -10,7 +10,7 @@ export async function authenticationMiddleware(
 
     if (!authHeader) return next();
 
-    if (authHeader.startsWith('Bearer'))
+    if (!authHeader.startsWith('Bearer'))
         res.status(400).json({
             error: `Authorization header must start with bearer`,
         });
